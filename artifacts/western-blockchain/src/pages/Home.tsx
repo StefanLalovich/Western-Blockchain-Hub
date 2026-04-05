@@ -243,24 +243,21 @@ export default function Home() {
             {[
               {
                 type: "Workshop",
-                title: "Intro to Smart Contracts with Solidity",
+                title: "Blockchain 101 Workshop",
                 date: "Oct 12, 2024",
                 location: "Ivey Business School",
-                image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=2832&auto=format&fit=crop"
               },
               {
                 type: "Speaker Series",
                 title: "The Future of DeFi w/ Industry Leaders",
                 date: "Oct 26, 2024",
                 location: "Western Science Centre",
-                image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2940&auto=format&fit=crop"
               },
               {
                 type: "Hackathon",
                 title: "Western Web3 Buildathon",
                 date: "Nov 15-17, 2024",
                 location: "UCC Building",
-                image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=2940&auto=format&fit=crop"
               }
             ].map((event, i) => (
               <motion.div 
@@ -268,15 +265,11 @@ export default function Home() {
                 variants={fadeIn}
                 className="group rounded-3xl overflow-hidden border border-white/10 bg-white/5 hover:border-primary/50 transition-colors"
               >
-                <div className="h-48 overflow-hidden relative">
+                <div className="h-48 relative bg-gradient-to-br from-primary/20 via-purple-900/30 to-black/60 flex items-center justify-center">
                   <div className="absolute top-4 left-4 z-10 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-white/90">
                     {event.type}
                   </div>
-                  <img 
-                    src={event.image} 
-                    alt={event.title} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
+                  <span className="text-5xl font-black text-white/5 select-none uppercase tracking-widest">{event.type}</span>
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold mb-4 line-clamp-2">{event.title}</h3>
