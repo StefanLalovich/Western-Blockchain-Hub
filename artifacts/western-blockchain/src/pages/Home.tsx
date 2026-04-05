@@ -111,16 +111,6 @@ export default function Home() {
         </div>
 
         <div className="container relative z-10 px-6 md:px-12 flex flex-col items-center text-center mt-12">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-sm"
-          >
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-            <span className="text-sm font-medium text-white/80">Building the Future of Web3 at Western</span>
-          </motion.div>
-
           <motion.h1 
             className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter mb-6 max-w-4xl leading-tight"
             initial={{ opacity: 0, y: 20 }}
