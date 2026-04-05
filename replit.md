@@ -16,6 +16,29 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### Western Blockchain Club website (`artifacts/western-blockchain`)
+- Frontend-only React + Vite app at `/`
+- Western University purple/gold branding
+- Sections: Hero, Stats, About, Events, Partners, Team, CTA, Footer
+- **Join Us modal**: collects membership applications (name, email, program, year, why join, Discord)
+- **Admin page**: `/admin` — view all membership applications
+- Connects to the API server for form submissions
+
+### API Server (`artifacts/api-server`)
+- Express 5 API server at `/api`
+- Routes:
+  - `GET /api/healthz` — health check
+  - `POST /api/members/apply` — submit a membership application
+  - `GET /api/members/applications` — list all applications (admin use)
+
+## Database
+
+- PostgreSQL + Drizzle ORM
+- Tables:
+  - `applications` — membership applications (id, fullName, email, program, yearOfStudy, whyJoin, discordHandle, createdAt)
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
