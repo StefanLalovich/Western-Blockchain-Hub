@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Western Blockchain Club"
+version = "1.0.0"
+id = "artifacts/western-blockchain"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24716
+
+[services.development]
+run = "pnpm --filter @workspace/western-blockchain run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/western-blockchain", "run", "build" ]
+publicDir = "artifacts/western-blockchain/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24716"
+BASE_PATH = "/"
