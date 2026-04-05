@@ -8,3 +8,25 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ApplicationBody {
+  fullName: string;
+  email: string;
+  program: string;
+  yearOfStudy: string;
+  whyJoin: string;
+  /** @nullable */
+  discordHandle?: string | null;
+}
+
+export interface Application {
+  id: number;
+  fullName: string;
+  email: string;
+  program: string;
+  yearOfStudy: string;
+  whyJoin: string;
+  /** @nullable */
+  discordHandle: string | null;
+  createdAt: string;
+}

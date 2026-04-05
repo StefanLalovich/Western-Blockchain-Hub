@@ -14,3 +14,30 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Submit a membership application
+ */
+export const SubmitApplicationBody = zod.object({
+  fullName: zod.string(),
+  email: zod.string(),
+  program: zod.string(),
+  yearOfStudy: zod.string(),
+  whyJoin: zod.string(),
+  discordHandle: zod.string().nullish(),
+});
+
+/**
+ * @summary List all membership applications
+ */
+export const ListApplicationsResponseItem = zod.object({
+  id: zod.number(),
+  fullName: zod.string(),
+  email: zod.string(),
+  program: zod.string(),
+  yearOfStudy: zod.string(),
+  whyJoin: zod.string(),
+  discordHandle: zod.string().nullable(),
+  createdAt: zod.string(),
+});
+export const ListApplicationsResponse = zod.array(ListApplicationsResponseItem);

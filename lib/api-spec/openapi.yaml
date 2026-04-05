@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: members
+    description: Membership applications
 paths:
   /healthz:
     get:
@@ -24,6 +26,43 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /members/apply:
+    post:
+      operationId: submitApplication
+      tags: [members]
+      summary: Submit a membership application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationBody"
+      responses:
+        "201":
+          description: Application submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "400":
+          description: Invalid input
+
+  /members/applications:
+    get:
+      operationId: listApplications
+      tags: [members]
+      summary: List all membership applications
+      responses:
+        "200":
+          description: List of applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Application"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +73,53 @@ components:
       required:
         - status
 
+    ApplicationBody:
+      type: object
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+        program:
+          type: string
+        yearOfStudy:
+          type: string
+        whyJoin:
+          type: string
+        discordHandle:
+          type: ["string", "null"]
+      required:
+        - fullName
+        - email
+        - program
+        - yearOfStudy
+        - whyJoin
+
+    Application:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        email:
+          type: string
+        program:
+          type: string
+        yearOfStudy:
+          type: string
+        whyJoin:
+          type: string
+        discordHandle:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - fullName
+        - email
+        - program
+        - yearOfStudy
+        - whyJoin
+        - discordHandle
+        - createdAt

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { 
@@ -18,6 +18,7 @@ import {
   X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import JoinModal from "@/components/JoinModal";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -37,6 +38,7 @@ const staggerContainer = {
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [joinModalOpen, setJoinModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -70,7 +72,7 @@ export default function Home() {
             <a href="#events" className="text-white/70 hover:text-white transition-colors" data-testid="nav-events">Events</a>
             <a href="#partners" className="text-white/70 hover:text-white transition-colors" data-testid="nav-partners">Partners</a>
             <a href="#team" className="text-white/70 hover:text-white transition-colors" data-testid="nav-team">Team</a>
-            <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-6" data-testid="nav-join-btn">
+            <Button onClick={() => setJoinModalOpen(true)} className="bg-primary hover:bg-primary/90 text-white rounded-full px-6" data-testid="nav-join-btn">
               Join Us
             </Button>
           </div>
@@ -92,7 +94,7 @@ export default function Home() {
             <a href="#events" className="text-lg font-medium p-2" onClick={() => setMobileMenuOpen(false)}>Events</a>
             <a href="#partners" className="text-lg font-medium p-2" onClick={() => setMobileMenuOpen(false)}>Partners</a>
             <a href="#team" className="text-lg font-medium p-2" onClick={() => setMobileMenuOpen(false)}>Team</a>
-            <Button className="w-full mt-4 bg-primary text-white" onClick={() => setMobileMenuOpen(false)}>
+            <Button className="w-full mt-4 bg-primary text-white" onClick={() => { setMobileMenuOpen(false); setJoinModalOpen(true); }}>
               Join Us
             </Button>
           </div>
@@ -143,7 +145,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <Button size="lg" className="bg-accent text-background hover:bg-accent/90 rounded-full text-base font-semibold px-8 h-14" data-testid="hero-join-btn">
+            <Button size="lg" onClick={() => setJoinModalOpen(true)} className="bg-accent text-background hover:bg-accent/90 rounded-full text-base font-semibold px-8 h-14" data-testid="hero-join-btn">
               Become a Member <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
             <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/5 rounded-full text-base px-8 h-14 backdrop-blur-sm" data-testid="hero-discord-btn">
@@ -370,26 +372,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA/Newsletter Section */}
+      {/* CTA Section */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-primary/10 blur-[100px] rounded-full w-3/4 h-3/4 left-1/8 top-1/8"></div>
         <div className="container relative z-10 mx-auto px-6 md:px-12">
           <div className="bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-[3rem] p-10 md:p-20 text-center backdrop-blur-md shadow-2xl">
             <h2 className="text-4xl md:text-6xl font-bold mb-6">Ready to dive in?</h2>
             <p className="text-lg text-white/70 mb-10 max-w-2xl mx-auto">
-              Join our newsletter to get updates on events, workshops, and opportunities in the Web3 space.
+              Apply to join Western Blockchain and connect with students passionate about Web3, DeFi, and the future of decentralized technology.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input 
-                type="email" 
-                placeholder="Enter your email" 
-                className="flex-1 bg-black/50 border border-white/20 rounded-full px-6 py-4 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-white"
-              />
-              <Button size="lg" className="bg-accent text-background hover:bg-accent/90 rounded-full px-8 h-[58px]">
-                Subscribe
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button
+                size="lg"
+                onClick={() => setJoinModalOpen(true)}
+                className="bg-accent text-background hover:bg-accent/90 rounded-full px-10 h-14 text-base font-semibold"
+                data-testid="cta-join-btn"
+              >
+                Apply to Join <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white/20 hover:bg-white/5 rounded-full text-base px-10 h-14"
+                data-testid="cta-discord-btn"
+              >
+                Join our Discord
               </Button>
             </div>
-            <p className="mt-6 text-sm text-white/40">No spam. Unsubscribe anytime.</p>
           </div>
         </div>
       </section>
@@ -451,6 +460,8 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      <JoinModal isOpen={joinModalOpen} onClose={() => setJoinModalOpen(false)} />
     </div>
   );
 }
