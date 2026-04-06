@@ -19,6 +19,10 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import JoinModal from "@/components/JoinModal";
+import web3DelightLogo from "@assets/Untitled_design__2_-removebg-preview_1775500488970.png";
+import syntheticEquityLogo from "@assets/se-seo_1775500503138.png";
+import astroArmadillosLogo from "@assets/astro-armadillos-logo_1775500503141.png";
+import agileDynamicsLogo from "@assets/agile-dynamics-logo-2025-11-26-09273281_1775500503143.png";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -304,10 +308,22 @@ export default function Home() {
             Supported by leading organizations driving blockchain innovation and education.
           </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-              <div key={i} className="h-24 bg-white/5 rounded-2xl border border-white/10 flex items-center justify-center p-6 hover:bg-white/10 transition-colors">
-                <span className="font-bold text-xl tracking-widest uppercase text-white/40">PARTNER {i}</span>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { name: "Web3 Delight", logo: web3DelightLogo },
+              { name: "Synthetic Equity", logo: syntheticEquityLogo },
+              { name: "Astro Armadillos", logo: astroArmadillosLogo },
+              { name: "Agile Dynamics", logo: agileDynamicsLogo },
+            ].map((partner) => (
+              <div
+                key={partner.name}
+                className="h-24 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center p-4 hover:border-primary/40 transition-colors"
+              >
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  className="max-h-full max-w-full object-contain"
+                />
               </div>
             ))}
           </div>
