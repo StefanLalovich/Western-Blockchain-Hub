@@ -310,10 +310,10 @@ export default function Home() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { name: "Web3 Delight", logo: web3DelightLogo, filter: "", contain: false },
+              { name: "Agile Dynamics", logo: agileDynamicsLogo, filter: "", contain: true },
               { name: "Synthetic Equity", logo: syntheticEquityLogo, filter: "", contain: false },
+              { name: "Web3 Delight", logo: web3DelightLogo, filter: "", contain: false },
               { name: "Astro Armadillos", logo: astroArmadillosLogo, filter: "", contain: false },
-              { name: "Agile Dynamics", logo: agileDynamicsLogo, filter: "invert", contain: true },
             ].map((partner) => (
               <div
                 key={partner.name}
