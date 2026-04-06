@@ -156,10 +156,10 @@ export default function Home() {
             viewport={{ once: true, margin: "-100px" }}
           >
             {[
-              { number: "500+", label: "Active Members" },
+              { number: "10", label: "Founding Members" },
               { number: "30+", label: "Annual Events" },
-              { number: "20+", label: "Industry Partners" },
-              { number: "3", label: "Years Running" }
+              { number: "5", label: "Industry Partners" },
+              { number: "1", label: "Year Running" }
             ].map((stat, i) => (
               <motion.div key={i} variants={fadeIn} className="flex flex-col items-center text-center">
                 <span className="text-4xl md:text-5xl font-bold text-accent mb-2">{stat.number}</span>
