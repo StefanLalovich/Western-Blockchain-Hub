@@ -22,7 +22,7 @@ import JoinModal from "@/components/JoinModal";
 import web3DelightLogo from "@assets/Untitled_design__2_-removebg-preview_1775500488970.png";
 import syntheticEquityLogo from "@assets/se-seo_1775500503138.png";
 import astroArmadillosLogo from "@assets/astro-armadillos-logo_1775500503141.png";
-import agileDynamicsLogo from "@assets/agile-dynamics-logo-2025-11-26-09273281_1775500503143.png";
+import agileDynamicsLogo from "@assets/Untitled_design__3_-removebg-preview_1775501375009.png";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
