@@ -310,19 +310,19 @@ export default function Home() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { name: "Web3 Delight", logo: web3DelightLogo },
-              { name: "Synthetic Equity", logo: syntheticEquityLogo },
-              { name: "Astro Armadillos", logo: astroArmadillosLogo },
-              { name: "Agile Dynamics", logo: agileDynamicsLogo },
+              { name: "Web3 Delight", logo: web3DelightLogo, fill: true },
+              { name: "Synthetic Equity", logo: syntheticEquityLogo, fill: true },
+              { name: "Astro Armadillos", logo: astroArmadillosLogo, fill: false },
+              { name: "Agile Dynamics", logo: agileDynamicsLogo, fill: false },
             ].map((partner) => (
               <div
                 key={partner.name}
-                className="h-24 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center p-4 hover:border-primary/40 transition-colors"
+                className={`h-24 rounded-2xl overflow-hidden hover:border-primary/40 transition-colors ${partner.fill ? "" : "bg-white/5 border border-white/10 p-4 flex items-center justify-center"}`}
               >
                 <img
                   src={partner.logo}
                   alt={partner.name}
-                  className="max-h-full max-w-full object-contain"
+                  className={partner.fill ? "w-full h-full object-cover" : "max-h-full max-w-full object-contain"}
                 />
               </div>
             ))}
