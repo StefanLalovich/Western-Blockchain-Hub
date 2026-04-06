@@ -244,20 +244,20 @@ export default function Home() {
               {
                 type: "Workshop",
                 title: "Blockchain 101 Workshop",
-                date: "Oct 12, 2024",
-                location: "Ivey Business School",
+                date: "TBD",
+                location: "TBD",
               },
               {
                 type: "Speaker Series",
                 title: "The Future of DeFi w/ Industry Leaders",
-                date: "Oct 26, 2024",
-                location: "Western Science Centre",
+                date: "TBD",
+                location: "TBD",
               },
               {
-                type: "Hackathon",
-                title: "Western Web3 Buildathon",
-                date: "Nov 15-17, 2024",
-                location: "UCC Building",
+                type: "Conference",
+                title: "Web3 Conference",
+                date: "TBD",
+                location: "TBD",
               }
             ].map((event, i) => (
               <motion.div 
