@@ -226,7 +226,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <h2 className="text-3xl md:text-5xl font-bold mb-4">Upcoming <span className="text-accent">Events</span></h2>
-              <p className="text-white/60 max-w-xl">Join us for workshops, speaker series, and hackathons. Open to all skill levels.</p>
+              <p className="text-white/60 max-w-xl">Join us for workshops, speaker series, hackathons, and Web3 conferences. Open to all skill levels.</p>
             </div>
             <Button variant="outline" className="border-white/20 w-fit rounded-full">
               View All Events <ChevronRight className="ml-2 w-4 h-4" />
@@ -256,6 +256,12 @@ export default function Home() {
               {
                 type: "Conference",
                 title: "Web3 Conference",
+                date: "TBD",
+                location: "TBD",
+              },
+              {
+                type: "Hackathon",
+                title: "Western Blockchain Hackathon",
                 date: "TBD",
                 location: "TBD",
               }
