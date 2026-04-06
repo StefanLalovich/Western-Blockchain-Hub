@@ -301,7 +301,7 @@ export default function Home() {
         <div className="container mx-auto px-6 md:px-12 text-center">
           <h2 className="text-3xl md:text-5xl font-bold mb-6">Our <span className="text-primary">Partners</span></h2>
           <p className="text-white/60 max-w-2xl mx-auto mb-16">
-            Supported by leading organizations in the Web3 ecosystem and Western University departments.
+            Supported by leading organizations driving blockchain innovation and education.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
